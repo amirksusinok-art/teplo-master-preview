@@ -1,7 +1,7 @@
 /* Hallmark · editorial review · architecture photography */
 /* Hero uses the supplied house photo and one direct action. */
 html,body{overflow-x:clip}
-:root{color-scheme:dark;--paper:#24221d;--ink:#f8f3e8;--muted:#d3cbb9;--line:#625b4c;--yellow:#ffd030;--focus:#ffd030;--pressed:#ebba19;--button-ink:#242019;--logo-paper:#f6f0e0;--font:Arial,sans-serif}
+:root{color-scheme:dark;--paper:#24221d;--ink:#f8f3e8;--muted:#d3cbb9;--line:#625b4c;--yellow:#ffd030;--focus:#ffd030;--pressed:#ebba19;--button-ink:#242019;--bar:#302b22;--button-note:#443515;--logo-paper:#f6f0e0;--font:Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font)}
 a{color:inherit;text-underline-offset:.22em}
@@ -23,10 +23,11 @@ h2{font-size:clamp(1.9rem,4vw,3.1rem)}
 .intro p{font-size:1.125rem;color:var(--muted);max-width:45ch;margin:0 0 24px}
 .button{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;background:var(--yellow);color:var(--button-ink);font-weight:700;text-decoration:none}
 .button:active{background:var(--pressed)}
+.hero-picture{min-width:0}
+.hero-picture figcaption{margin-top:8px}
 .hero-photo{display:block;width:100%;height:auto;aspect-ratio:1.13;object-fit:cover;object-position:center 46%}
 .details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;border-top:1px solid var(--line);padding:32px 0 40px}
 .details p{margin:0 0 12px}
-.section-intro{max-width:30ch;color:var(--muted)}
 .services{margin:0;padding-inline-start:24px;list-style:disc outside}
 .services li{padding:12px 0 12px 4px;border-bottom:1px solid var(--line)}
 .services li:first-child{padding-top:0}
@@ -43,10 +44,31 @@ summary{cursor:pointer;padding:12px 0;font-weight:700}
 address{font-style:normal;margin-bottom:8px}
 footer{border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
 .skip{position:absolute;left:12px;transform:translateY(-150%);padding:12px;background:var(--paper)}
-.skip:focus{transform:none;z-index:2}
+.skip:focus{transform:none;z-index:3}
 .prose{max-width:720px;padding-block:40px 60px}
 .prose h2{font-size:1.25rem;letter-spacing:0;margin-top:1.75em}
+.booking-bar{display:none}
 @media(max-width:720px){
+  html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .storefront .call-hover{display:none}
+  .booking-bar{
+    display:block;
+    position:sticky;
+    z-index:2;
+    inset-block-end:0;
+    padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    background:var(--bar);
+    border-top:1px solid var(--line);
+  }
+  .booking-button{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:0 12px;
+    padding:12px 16px;
+  }
+  .booking-note{font-size:.875rem;font-weight:400;color:var(--button-note)}
   .shell{width:calc(100% - 32px)}
   header.shell{flex-wrap:wrap;gap:8px}
   nav{order:3;width:100%;font-size:.9rem;gap:4px 16px}
