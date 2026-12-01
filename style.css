@@ -1,7 +1,7 @@
 /* Hallmark · editorial review · architecture photography */
 /* Hero uses the supplied house photo and one direct action. */
 html,body{overflow-x:clip}
-:root{color-scheme:light;--paper:#f6f4ef;--ink:#242520;--muted:#4f5148;--line:#cbc8bc;--yellow:#ffd030;--focus:#7f4d00;--pressed:#ebba19;--font:Arial,sans-serif}
+:root{color-scheme:dark;--paper:#24221d;--ink:#f8f3e8;--muted:#d3cbb9;--line:#625b4c;--yellow:#ffd030;--focus:#ffd030;--pressed:#ebba19;--button-ink:#242019;--logo-paper:#f6f0e0;--font:Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font)}
 a{color:inherit;text-underline-offset:.22em}
@@ -10,7 +10,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-off
 .site-header,header.shell,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px}
 header{border-bottom:1px solid var(--line)}
 .brand{display:inline-block;font-weight:700;text-decoration:none}
-.brand img{display:block;object-fit:contain}
+.brand img{display:block;object-fit:contain;background:var(--logo-paper);padding:4px 8px}
 nav{display:flex;flex-wrap:wrap;gap:12px 24px}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline}
@@ -21,16 +21,18 @@ h1,h2{min-width:0;overflow-wrap:break-word;line-height:1.08;text-wrap:balance;le
 h1{font-size:clamp(2.55rem,6vw,5.25rem)}
 h2{font-size:clamp(1.9rem,4vw,3.1rem)}
 .intro p{font-size:1.125rem;color:var(--muted);max-width:45ch;margin:0 0 24px}
-.button{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;background:var(--yellow);font-weight:700;text-decoration:none}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;background:var(--yellow);color:var(--button-ink);font-weight:700;text-decoration:none}
 .button:active{background:var(--pressed)}
 .hero-photo{display:block;width:100%;height:auto;aspect-ratio:1.13;object-fit:cover;object-position:center 46%}
 .details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;border-top:1px solid var(--line);padding:32px 0 40px}
 .details p{margin:0 0 12px}
-.services{margin:0}
-.services div{padding:12px 0;border-bottom:1px solid var(--line)}
-.services div:first-child{padding-top:0}
-dt{font-weight:700}
-dd{margin:2px 0 0;color:var(--muted)}
+.section-intro{max-width:30ch;color:var(--muted)}
+.services{margin:0;padding-inline-start:24px;list-style:disc outside}
+.services li{padding:12px 0 12px 4px;border-bottom:1px solid var(--line)}
+.services li:first-child{padding-top:0}
+.services li::marker{color:var(--yellow)}
+.services h3{font-size:1.125rem;margin:0 0 4px}
+.services li p{margin:0;color:var(--muted)}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 figure{margin:0}
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
@@ -52,4 +54,9 @@ footer{border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
   .hero,.details{grid-template-columns:minmax(0,1fr);gap:16px}
   .hero{margin:12px 0 32px}
   .details{padding-block:28px}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .call-button{transition:transform 150ms ease-out}
+  .call-hover{display:inline-grid;padding-bottom:4px}
+  .call-hover:hover .call-button{transform:translateY(3px)}
 }
